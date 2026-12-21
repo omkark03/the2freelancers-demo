@@ -211,7 +211,7 @@ export default function Page() {
       <footer className="wrap">
         <span>The2Freelancers</span>
         <span>
-          Concept by Knotag. Not the official website of The2Freelancers.
+          Concept by <a href="https://www.knotag.com/" target="_blank" rel="noreferrer">Knotag</a>. Not the official website of The2Freelancers.
         </span>
       </footer>
       <div className="dock"><Call>Book a free call</Call></div>
