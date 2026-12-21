@@ -1,12 +1,14 @@
-# The2Freelancers landing page
+# The2Freelancers landing page concept
 
-A responsive Next.js landing page concept for The2Freelancers.
+A design concept by Alto Studio for The2Freelancers. It is not their official website, and it is set to `noindex`.
 
-## Run locally
-
-```bash
+```
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+- `app/page.tsx`: page sections and copy
+- `app/inbox-demo.tsx`: the "without content / with content" demo
+- `app/globals.css`: all styles
+
+Figures, quotes and testimonials come from the founders' public LinkedIn and Topmate pages (read December 2026). The inbox chat is an illustration and is labelled that way on the page.
