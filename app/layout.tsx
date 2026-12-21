@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/schibsted-grotesk";
-import "@fontsource-variable/schibsted-grotesk/wght-italic.css";
+import "@fontsource-variable/funnel-display";
+import "@fontsource-variable/funnel-sans";
 import "./globals.css";
 
 const title = "The2Freelancers | Likes don't pay invoices. Conversations do.";
