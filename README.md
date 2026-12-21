@@ -1,6 +1,6 @@
 # The2Freelancers landing page concept
 
-A design concept by Alto Studio for The2Freelancers. It is not their official website, and it is set to `noindex`.
+A design concept by Knotag for The2Freelancers. It is not their official website, and it is set to `noindex`.
 
 ```
 npm install

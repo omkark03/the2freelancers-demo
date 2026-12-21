@@ -211,8 +211,7 @@ export default function Page() {
       <footer className="wrap">
         <span>The2Freelancers</span>
         <span>
-          Design concept by <a href="https://altostudio.in" target="_blank" rel="noreferrer">Alto Studio</a>. Not the
-          official website of The2Freelancers.
+          Concept by Knotag. Not the official website of The2Freelancers.
         </span>
       </footer>
       <div className="dock"><Call>Book a free call</Call></div>
