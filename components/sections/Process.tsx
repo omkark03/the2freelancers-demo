@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
 type Stage = { name: string; title: string; text: string; gets: string[]; art: ReactNode };
 
@@ -135,16 +136,18 @@ export function Process() {
     const el = root.current;
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + ((i + 0.4) / stages.length) * (el.offsetHeight - window.innerHeight) });
+    const target = top + ((i + 0.4) / stages.length) * (el.offsetHeight - window.innerHeight);
+    if (window.__lenis) window.__lenis.scrollTo(target);
+    else window.scrollTo({ top: target });
   };
 
   return (
     <section className="how" id="how" ref={root}>
       <div className="how-stick">
-        <div className="wrap">
+        <div className="container-site">
           <div className="how-head">
-            <h2>From first call to client call in 90 days.</h2>
-            <p>One system, built in order. Every step makes the next one work better.</p>
+            <SectionHeading strong="From first call" quiet="to {{client call}} in 90 days." />
+            <p data-anim="fade" className="text-lead text-ink-2">One system, built in order. Every step makes the next one work better.</p>
           </div>
 
           <ol className="rail">
@@ -154,7 +157,7 @@ export function Process() {
                   <span className="node">
                     {i === stages.length - 1 ? (
                       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    ) : i + 1}
+                    ) : `0${i + 1}`}
                   </span>
                   {s.name}
                 </button>
@@ -166,6 +169,7 @@ export function Process() {
             {stages.map((s, i) => (
               <article key={s.name} data-on={i === active}>
                 <div className="stage-copy">
+                  <p className="mono">{i === stages.length - 1 ? "Result" : `Step 0${i + 1}`}</p>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
                   <ul className="ticks">{s.gets.map((g) => <li key={g}>{g}</li>)}</ul>

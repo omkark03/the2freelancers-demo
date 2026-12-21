@@ -1,6 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/funnel-display";
-import "@fontsource-variable/funnel-sans";
+import "@fontsource-variable/syne";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import { Motion } from "@/components/motion/Motion";
+import { SiteFooter } from "@/components/sections/SiteFooter";
+import { SiteHeader } from "@/components/sections/SiteHeader";
+import { ext, links } from "@/content/site";
 import "./globals.css";
 
 const title = "The2Freelancers | Likes don't pay invoices. Conversations do.";
@@ -16,12 +21,20 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#f4f9fc" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body id="top">
+        <SiteHeader />
+        <main>{children}</main>
+        <SiteFooter />
+        <div className="dock">
+          <a href={links.call} {...ext} className="flex h-12 items-center justify-center rounded-full bg-brand font-semibold text-white">Book a free call</a>
+        </div>
+        <Motion />
+      </body>
     </html>
   );
 }
