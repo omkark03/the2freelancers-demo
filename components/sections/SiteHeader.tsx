@@ -47,7 +47,7 @@ export function SiteHeader() {
       <div className="container-wide">
         <div
           className={`flex h-[66px] items-center justify-between gap-4 rounded-[20px] border border-ink/[0.06] pl-3.5 pr-2.5 transition-[background-color,box-shadow] duration-300 sm:pl-5 ${
-            scrolled || open ? "bg-surface/95 shadow-[0_18px_40px_-24px_rgb(18_41_74/0.4)] backdrop-blur-md" : "bg-surface/80 shadow-[0_10px_30px_-24px_rgb(18_41_74/0.3)]"
+            scrolled || open ? "bg-surface shadow-[0_18px_40px_-24px_rgb(15_60_90/0.45)]" : "bg-surface shadow-[0_10px_30px_-24px_rgb(18_41_74/0.3)]"
           }`}
         >
           <Logo />
@@ -62,7 +62,7 @@ export function SiteHeader() {
             <a href={links.topmate} {...ext} className="hidden font-mono text-[12px] uppercase tracking-[0.14em] text-ink-3 transition-colors hover:text-ink xl:block">
               5/5 on Topmate
             </a>
-            <a href={links.call} {...ext} className="cta-glow hidden h-12 items-center gap-3 rounded-full bg-brand pl-6 pr-1.5 text-[15px] font-semibold text-white hover:bg-brand-deep lg:inline-flex">
+            <a href={links.call} {...ext} className="cta-glow hidden h-12 items-center gap-3 rounded-full bg-win pl-6 pr-1.5 text-[15px] font-semibold text-white hover:bg-win-deep lg:inline-flex">
               Book a free call
               <span aria-hidden className="grid size-9 place-items-center rounded-full bg-white/15"><Arrow /></span>
             </a>

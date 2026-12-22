@@ -1,11 +1,12 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import { LinkedinLogo } from "@phosphor-icons/react/dist/ssr";
+import { ClientValue } from "@/components/sections/ClientValue";
+import { HeroInbox } from "@/components/sections/HeroInbox";
 import { LeadCheck } from "@/components/sections/LeadCheck";
 import { Process } from "@/components/sections/Process";
 import { Arrow } from "@/components/ui/Arrow";
 import { ButtonLink } from "@/components/ui/Button";
-import { SectionDivider } from "@/components/ui/SectionDivider";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { T } from "@/components/ui/T";
 import { ext, links } from "@/content/site";
@@ -62,45 +63,43 @@ const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 export default function Page() {
   return (
     <>
-      <section className="pt-3">
-        <div className="container-wide">
-          <div className="on-dark glow-spot relative isolate overflow-hidden rounded-xl bg-brand-deep text-white">
-            <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_75%_100%,rgb(11_94_147/0.75),transparent_70%),radial-gradient(45%_50%_at_10%_0%,rgb(11_94_147/0.35),transparent_70%)]" />
-            <div className="relative z-10 grid items-end gap-x-6 px-5 pt-14 sm:px-10 lg:min-h-[min(640px,calc(100svh-110px))] lg:grid-cols-[1.12fr_1fr] lg:pl-[clamp(40px,5vw,84px)] lg:pr-6 lg:pt-10">
-              <div className="lg:self-center lg:pb-14">
-                <h1 className="font-display text-[clamp(1.85rem,8.3vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.035em] lg:text-[clamp(2.7rem,4.15vw,4rem)]">
-                  <span className="block">Likes don&rsquo;t</span>
-                  <span className="block">pay invoices.</span>
-                  <span className="block whitespace-nowrap"><T>{"{{Conversations do.}}"}</T></span>
-                </h1>
-                <p className="mt-6 max-w-[34rem] text-lead text-white/80">
-                  We bring qualified leads to your LinkedIn inbox within 90 days. Profile, posts, design and outreach:
-                  we handle all of it, and you take the calls.
-                </p>
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <ButtonLink href={links.call} {...ext} variant="inverse" size="lg">Book a free 30-minute call <Arrow /></ButtonLink>
-                  <a href="#check" className="inline-flex min-h-14 items-center justify-center rounded-full border border-white/25 px-7 font-semibold transition-colors hover:border-white/60 hover:bg-white/10">
-                    Find your lead leak
-                  </a>
-                </div>
-                <p className="mt-6 max-w-[34rem] text-small text-white/70">For founders, coaches and sales teams who&rsquo;d rather be talking to clients.</p>
-              </div>
-              <div className="duo">
-                <Image className="duo-r" src="/ravinder.webp" alt="Ravinder Ahlawat" width={730} height={730} sizes="460px" priority />
-                <Image className="duo-s" src="/sakshi.webp" alt="Sakshi Negi" width={730} height={730} sizes="400px" priority />
-                <p className="duo-names"><span>Ravinder Ahlawat</span><span>Sakshi Negi</span></p>
-              </div>
+      <section className="hero">
+        <i aria-hidden className="disc disc-1" />
+        <i aria-hidden className="disc disc-2" />
+        <i aria-hidden className="disc disc-3" />
+        <div className="container-site hero-grid">
+          <div>
+            <h1>
+              <span>Likes don&rsquo;t</span>
+              <span>pay invoices.</span>
+              <span><em className="chip not-italic">Conversations</em> do.</span>
+            </h1>
+            <p className="mt-6 max-w-[33rem] text-[clamp(1.1rem,1.4vw,1.25rem)] leading-relaxed text-ink-2">
+              Get qualified leads in your LinkedIn inbox within 90 days. We handle the profile, posts and outreach.
+              You take the calls.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 whitespace-nowrap sm:flex-row sm:flex-wrap">
+              <ButtonLink href={links.call} {...ext} size="lg">Book a free 30-minute call <Arrow /></ButtonLink>
+              <ButtonLink href="#check" variant="secondary" size="lg">Find your lead leak</ButtonLink>
+            </div>
+            <div className="hero-faces">
+              <span aria-hidden>
+                <i><Image src="/ravinder.webp" alt="" width={120} height={120} priority /></i>
+                <i><Image src="/sakshi.webp" alt="" width={120} height={120} priority /></i>
+              </span>
+              <p><b>You talk to Ravinder and Sakshi.</b><br />Rated 5/5 on Topmate, with 25 bookings.</p>
             </div>
           </div>
+          <HeroInbox />
         </div>
       </section>
 
-      <section aria-label="Results in numbers" className="py-[var(--section)]">
-        <dl className="container-site grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
-          {proof.map(([n, t], i) => (
-            <div key={n} data-anim="fade" style={delay(i * 80)} className="flex flex-col-reverse justify-end border-l border-line pl-5">
-              <dt className="mt-1.5 max-w-[17em] text-small text-ink-2">{t}</dt>
-              <dd {...(n.includes("/") ? {} : { "data-count": "" })} className="font-display text-[clamp(1.7rem,3.2vw,2.75rem)] font-semibold leading-none tracking-[-0.03em]">{n}</dd>
+      <section aria-label="Results in numbers" className="on-dark bg-brand-deep text-white">
+        <dl className="container-site grid grid-cols-2 gap-x-6 gap-y-9 py-10 lg:grid-cols-4 lg:py-11">
+          {proof.map(([n, t]) => (
+            <div key={n} className="flex flex-col-reverse justify-end">
+              <dt className="mt-2 max-w-[17em] text-small text-white/85">{t}</dt>
+              <dd {...(n.includes("/") ? {} : { "data-count": "" })} className="font-display text-[clamp(1.8rem,3.3vw,2.9rem)] font-semibold leading-none tracking-[-0.03em]">{n}</dd>
             </div>
           ))}
         </dl>
@@ -108,65 +107,74 @@ export default function Page() {
 
       <Process />
 
-      <section id="results" className="py-[var(--section)]">
+      <section id="results" className="pb-[calc(var(--section)*1.7)] pt-[var(--section)]">
         <div className="container-site">
           <SectionHeading strong="Growth you can {{measure.}}" quiet="What two clients got out of it." />
           <div className="mt-12 grid gap-4 md:grid-cols-2">
             {cases.map((c, i) => (
-              <article key={c.who} data-anim="fade" style={delay(i * 100)} className="glow-card rounded-lg border border-line bg-surface p-6 shadow-sm sm:p-9">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent-text">{c.who}</p>
-                <h3 className="mt-3 font-display text-[clamp(1.35rem,2.1vw,1.8rem)] font-semibold leading-tight tracking-[-0.02em]">{c.result}</h3>
-                <div className="mb-6 mt-8">
-                  <p className="mb-2.5 text-small text-ink-2">LinkedIn followers</p>
-                  <div className="bar"><span>Before</span><div><i className="b0" style={{ "--v": c.from / c.to } as CSSProperties} /><b>{c.from.toLocaleString("en-US")}</b></div></div>
-                  <div className="bar"><span>After</span><div><i className="b1" style={{ "--v": 1 } as CSSProperties} /><b>{c.toLabel}</b></div></div>
+              <article key={c.who} data-anim="fade" style={delay(i * 100)} className={`flex flex-col rounded-xl p-6 sm:p-10 ${i ? "bg-bg-alt" : "on-dark bg-brand text-white"}`}>
+                <p className={i ? "text-ink-2" : "text-white/90"}>{c.who}</p>
+                <h3 className="mt-2 font-display text-[clamp(1.6rem,2.9vw,2.5rem)] font-semibold leading-[1.08] tracking-[-0.03em]">{c.result}</h3>
+                <p className={`mb-9 mt-4 ${i ? "text-ink-2" : "text-white/90"}`}>{c.how}</p>
+                <div className={`mt-auto ${i ? "text-accent" : ""}`}>
+                  <div className="bar"><p className={i ? "text-ink" : ""}><span>LinkedIn followers before</span><b>{c.from.toLocaleString("en-US")}</b></p><i style={{ "--v": c.from / c.to } as CSSProperties} /></div>
+                  <div className="bar"><p className={i ? "text-ink" : ""}><span>After</span><b data-count="">{c.toLabel}</b></p><i style={{ "--v": 1 } as CSSProperties} /></div>
                 </div>
-                <p className="text-body text-ink-2">{c.how}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="real-estate" className="py-[var(--section)]">
-        <div className="container-wide">
-          <div className="on-dark glow-spot relative isolate overflow-hidden rounded-xl bg-brand text-white">
-            <div aria-hidden className="absolute -right-24 -top-24 -z-10 size-96 rounded-full bg-accent opacity-60 blur-[90px]" />
-            <div className="relative z-10 grid items-center gap-12 px-6 py-14 sm:px-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20 lg:px-[clamp(40px,5vw,84px)] lg:py-20">
-              <div>
-                <h2 data-anim="rise" className="font-display text-h2 font-semibold">
-                  <span className="block">In real estate?</span>
-                  <span className="block"><T>{"We bring {{buyers.}}"}</T></span>
-                </h2>
-                <p className="mt-5 max-w-lg text-lead text-white/80">
-                  Property needs a different funnel, so we use Meta Ads. We plan the campaign, run the ads and keep the
-                  cost of every lead under control.
-                </p>
-                <ButtonLink href={links.call} {...ext} variant="inverse" className="mt-8">Talk about property leads <Arrow /></ButtonLink>
-              </div>
-              <dl className="grid grid-cols-2 gap-x-8">
-                {[["1,000+", "leads generated"], ["₹300", "or less for each lead"], ["9%", "came for a site visit"], ["1.44%", "converted"]].map(([n, t]) => (
-                  <div key={n} className="flex flex-col-reverse justify-end border-t border-white/20 py-6">
-                    <dt className="mt-2 text-small text-white/75">{t}</dt>
-                    <dd data-count="" className="font-display text-[clamp(1.8rem,3.5vw,3.1rem)] font-semibold leading-none tracking-[-0.03em]">{n}</dd>
-                  </div>
-                ))}
-              </dl>
+      <section id="worth" className="bg-bg-alt py-[calc(var(--section)*1.6)]">
+        <div className="container-site">
+          <SectionHeading strong="What is one [[client]] worth?" quiet="Move the sliders and see." />
+          <div className="mt-10"><ClientValue /></div>
+        </div>
+      </section>
+
+      <section id="real-estate" className="on-dark bg-brand text-white">
+        <div className="container-site grid items-center gap-12 py-[calc(var(--section)*1.9)] lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+          <div>
+            <h2 data-anim="rise" className="font-display text-h2 font-semibold">
+              <span className="block">In real estate?</span>
+              <span className="block"><T>{"We bring {{buyers.}}"}</T></span>
+            </h2>
+            <p className="mt-5 max-w-lg text-lead text-white/90">
+              Property needs a different funnel, so we use Meta Ads. We plan the campaign, run the ads and keep the
+              cost of every lead under control.
+            </p>
+            <dl className="mt-8 flex gap-12">
+              {[["1,000+", "leads generated"], ["₹300", "or less for each lead"]].map(([n, t]) => (
+                <div key={n} className="flex flex-col-reverse justify-end">
+                  <dt className="mt-2 text-small text-white/85">{t}</dt>
+                  <dd data-count="" className="font-display text-[clamp(1.8rem,3.1vw,2.7rem)] font-semibold leading-none tracking-[-0.03em]">{n}</dd>
+                </div>
+              ))}
+            </dl>
+            <ButtonLink href={links.call} {...ext} variant="inverse" size="lg" className="mt-9">Talk about property leads <Arrow /></ButtonLink>
+          </div>
+          <div>
+            <p className="mb-6 font-display text-h3 font-semibold">Out of every 100 leads</p>
+            <div aria-hidden className="dots" data-anim="dots">
+              {Array.from({ length: 100 }, (_, i) => <i key={i} className={i < 1 ? "c" : i < 9 ? "v" : undefined} style={{ "--i": i } as CSSProperties} />)}
             </div>
+            <ul className="mt-7 flex flex-wrap gap-x-9 gap-y-3 text-body">
+              <li className="flex items-center gap-3"><i aria-hidden className="size-3.5 rounded-full bg-white" /><span><b>9</b> came for a site visit</span></li>
+              <li className="flex items-center gap-3"><i aria-hidden className="size-3.5 rounded-full border-2 border-white bg-win" /><span><b>1.44</b> converted, on average</span></li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section id="check" className="py-[var(--section)]">
+      <section id="check" className="py-[calc(var(--section)*1.7)]">
         <div className="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
           <SectionHeading strong="Find your {{lead leak.}}" quiet="Four quick questions." intro="Answer them and we’ll show you what to fix first. No email needed." />
           <LeadCheck />
         </div>
       </section>
 
-      <SectionDivider />
-
-      <section id="us" className="py-[var(--section)]">
+      <section id="us" className="bg-bg-alt py-[calc(var(--section)*1.7)]">
         <div className="container-site">
           <SectionHeading strong="You work with {{the two of us.}}" quiet="Ravinder and Sakshi." />
           <div className="mt-12 grid gap-4 lg:grid-cols-2">
@@ -200,9 +208,7 @@ export default function Page() {
         </div>
       </section>
 
-      <SectionDivider />
-
-      <section id="faq" className="py-[var(--section)]">
+      <section id="faq" className="py-[calc(var(--section)*1.7)]">
         <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
           <SectionHeading strong="{{Fair questions,}}" quiet="straight answers." />
           <div className="divide-y divide-line border-y border-line">
@@ -222,7 +228,6 @@ export default function Page() {
         </div>
       </section>
 
-      <SectionDivider />
     </>
   );
 }

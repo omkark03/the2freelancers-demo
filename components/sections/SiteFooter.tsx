@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUp, LinkedinLogo, MapPin, VideoCamera } from "@phosphor-icons/react/dist/ssr";
 import { ButtonLink } from "@/components/ui/Button";
 import { Arrow } from "@/components/ui/Arrow";
@@ -31,23 +32,27 @@ const word = { fontSize: 133, fontWeight: 700, letterSpacing: "-0.045em" } as co
 export function SiteFooter() {
   return (
     <footer className="relative isolate overflow-hidden bg-bg">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[70%]">
-        <div className="absolute bottom-[-30%] left-1/2 h-[90%] w-[80%] -translate-x-1/2 rounded-[50%] bg-tint opacity-90 blur-[90px]" />
-        <div className="absolute bottom-[-25%] right-[15%] h-[50%] w-[30%] rounded-[50%] bg-accent opacity-25 blur-[100px]" />
+      <div className="on-dark bg-brand text-white">
+        <div className="container-site grid gap-x-10 lg:grid-cols-[1.25fr_1fr]">
+          <div className="self-center pb-4 pt-16 lg:py-24">
+            <h2 data-anim="rise" className="font-display text-h1 font-semibold">
+              <span className="block">Hate lead generation?</span>
+              <span className="block"><T>{"{{Good. That’s our job.}}"}</T></span>
+            </h2>
+            <p data-anim="fade" className="mt-6 max-w-xl text-lead text-white/90">Tell us what you sell and who buys it. Thirty minutes on video, free, and you leave with a plan.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href={links.call} {...ext} variant="inverse" size="lg">Book a free 30-minute call <Arrow /></ButtonLink>
+            </div>
+          </div>
+          <div className="close-duo">
+            <Image src="/ravinder.webp" alt="Ravinder Ahlawat" width={730} height={730} sizes="420px" />
+            <Image src="/sakshi.webp" alt="Sakshi Negi" width={730} height={730} sizes="380px" />
+          </div>
+        </div>
       </div>
 
-      <div className="container-site pt-[calc(var(--section)*1.4)]">
-        <h2 data-anim="rise" className="font-display text-display font-medium">
-          <span className="block">Hate lead generation?</span>
-          <span className="block"><T>{"Good. {{That’s our job.}}"}</T></span>
-        </h2>
-        <p data-anim="fade" className="mt-6 max-w-xl text-lead text-ink-2">Tell us what you sell and who buys it. Leave the call with a plan.</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <ButtonLink href={links.call} {...ext} size="lg">Book a free 30-minute call <Arrow /></ButtonLink>
-          <ButtonLink href="#check" variant="secondary" size="lg">Take the lead check</ButtonLink>
-        </div>
-
-        <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 sm:mt-24 sm:gap-12 lg:grid-cols-[1fr_1.25fr_1.1fr_1.2fr]">
+      <div className="container-site">
+        <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 sm:mt-20 sm:gap-12 lg:grid-cols-[1fr_1.25fr_1.1fr_1.2fr]">
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
               <p className="text-small font-semibold sm:text-body">{col.title}</p>
@@ -92,7 +97,7 @@ export function SiteFooter() {
         <svg aria-hidden viewBox="0 0 1000 100" className="block h-auto w-full select-none overflow-visible">
           <defs>
             <linearGradient id="footer-wordmark" x1="0" x2="1000" y1="0" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0.5" stopColor="var(--ink)" />
+              <stop offset="0" stopColor="var(--accent)" />
               <stop offset="1" stopColor="var(--accent)" />
             </linearGradient>
             <linearGradient id="footer-sheen" x1="0" x2="1" y1="0" y2="0">

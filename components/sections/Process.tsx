@@ -38,7 +38,7 @@ const stages: Stage[] = [
         {["What are you really selling?", "Who is your ideal client?", "What problem keeps them up at night?"].map((q, i) => (
           <div key={q}>
             <strong>{q}</strong>
-            <i style={{ width: ["82%", "64%", "38%"][i] }} />
+            <i style={{ width: ["82%", "64%", "38%"][i], ["--i" as string]: i }} />
           </div>
         ))}
         <p>&ldquo;Ravinder, I hate this. Why are you doing this to me?&rdquo;</p>
@@ -71,8 +71,8 @@ const stages: Stage[] = [
           ["Wed", "How we fixed a slow month"],
           ["Thu", ""],
           ["Fri", "What buyers ask us first"],
-        ].map(([d, t]) => (
-          <div key={d} className={t ? "on" : undefined}><small>{d}</small><strong>{t || "No post"}</strong></div>
+        ].map(([d, t], i) => (
+          <div key={d} className={t ? "on" : undefined} style={{ ["--i" as string]: i }}><small>{d}</small><strong>{t || "No post"}</strong></div>
         ))}
       </div>
     ),
@@ -146,7 +146,7 @@ export function Process() {
       <div className="how-stick">
         <div className="container-site">
           <div className="how-head">
-            <SectionHeading strong="From first call" quiet="to {{client call}} in 90 days." />
+            <SectionHeading strong="From first call" quiet="to [[client call]] in 90 days." />
             <p data-anim="fade" className="text-lead text-ink-2">One system, built in order. Every step makes the next one work better.</p>
           </div>
 

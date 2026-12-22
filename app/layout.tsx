@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#f4f9fc" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -31,7 +31,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main>{children}</main>
         <SiteFooter />
         <div className="dock">
-          <a href={links.call} {...ext} className="flex h-12 items-center justify-center rounded-full bg-brand font-semibold text-white">Book a free call</a>
+          <a href={links.call} {...ext} className="flex h-12 items-center justify-center rounded-full bg-win font-semibold text-white">Book a free call</a>
         </div>
         <Motion />
       </body>
