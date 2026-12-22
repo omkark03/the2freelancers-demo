@@ -1,6 +1,7 @@
 // Site-wide effects. Each init returns a cleanup. Elements opt in with classes/attributes:
 //   data-anim="rise|fade"  reveal once in view (adds .in)
 //   data-count             number counts up when in view (text like "212%", "4.9", "$1.2k")
+//   .tilt                  card leans towards the mouse (--tx, --ty from -0.5 to 0.5)
 //   .glow-card / .glow-spot soft light follows the mouse (cards: border, navy blocks: spotlight)
 import { motion, reducedMotion } from "./config";
 
@@ -56,11 +57,13 @@ export function initPointer(): Cleanup {
   if (reducedMotion() || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
   const onMove = (e: PointerEvent) => {
     const t = e.target as Element | null;
-    const glow = t?.closest?.<HTMLElement>(".glow-card, .glow-spot");
+    const glow = t?.closest?.<HTMLElement>(".glow-card, .glow-spot, .tilt");
     if (glow) {
       const r = glow.getBoundingClientRect();
       glow.style.setProperty("--mx", `${e.clientX - r.left}px`);
       glow.style.setProperty("--my", `${e.clientY - r.top}px`);
+      glow.style.setProperty("--tx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+      glow.style.setProperty("--ty", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
     }
   };
   document.addEventListener("pointermove", onMove, { passive: true });

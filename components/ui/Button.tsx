@@ -5,8 +5,8 @@ export type Variant = "primary" | "secondary" | "ghost" | "inverse";
 export type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary: "cta-glow bg-win text-white hover:bg-win-deep",
-  secondary: "border border-line bg-surface text-ink hover:border-ink-3",
+  primary: "cta-win text-white",
+  secondary: "border border-line bg-surface text-ink shadow-[0_10px_24px_-14px_rgb(11_60_95/0.45)] hover:border-accent",
   ghost: "text-ink hover:bg-tint",
   inverse: "bg-surface text-ink hover:bg-bg",
 };

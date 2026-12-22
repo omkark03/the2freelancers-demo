@@ -1,13 +1,15 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import { LinkedinLogo } from "@phosphor-icons/react/dist/ssr";
+import { LinkedinLogo, ThumbsUp } from "@phosphor-icons/react/dist/ssr";
 import { ClientValue } from "@/components/sections/ClientValue";
-import { HeroInbox } from "@/components/sections/HeroInbox";
+import { GrowthCard } from "@/components/sections/GrowthCard";
+import { HeroStage } from "@/components/sections/HeroStage";
 import { LeadCheck } from "@/components/sections/LeadCheck";
 import { Process } from "@/components/sections/Process";
 import { Arrow } from "@/components/ui/Arrow";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Stars } from "@/components/ui/Stars";
 import { T } from "@/components/ui/T";
 import { ext, links } from "@/content/site";
 
@@ -22,13 +24,13 @@ const cases = [
   {
     who: "Woman entrepreneur",
     result: "Conversions doubled",
-    from: 4200, to: 12000, toLabel: "12,000+",
+    tone: "blue" as const, from: "4,200", to: "12,000+",
     how: "Better writing, better design and a clear content plan.",
   },
   {
     who: "Luxury jewellery brand",
     result: "Over 5x the audience in a year",
-    from: 1200, to: 6700, toLabel: "6,700",
+    tone: "crimson" as const, from: "1,200", to: "6,700",
     how: "Consistent posts and thoughtful design, week after week.",
   },
 ];
@@ -63,43 +65,38 @@ const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 export default function Page() {
   return (
     <>
-      <section className="hero">
-        <i aria-hidden className="disc disc-1" />
-        <i aria-hidden className="disc disc-2" />
-        <i aria-hidden className="disc disc-3" />
+      <section className="hero grain">
+        <div aria-hidden className="hero-light"><i /><i /><i /></div>
         <div className="container-site hero-grid">
-          <div>
+          <div className="hero-copy">
             <h1>
-              <span>Likes don&rsquo;t</span>
+              <span className="relative">
+                Likes don&rsquo;t
+                <span aria-hidden className="likes">{[0, 1, 2, 3].map((n) => <ThumbsUp key={n} weight="fill" />)}</span>
+              </span>
               <span>pay invoices.</span>
               <span><em className="chip not-italic">Conversations</em> do.</span>
             </h1>
-            <p className="mt-6 max-w-[33rem] text-[clamp(1.1rem,1.4vw,1.25rem)] leading-relaxed text-ink-2">
+            <p className="hero-lead">
               Get qualified leads in your LinkedIn inbox within 90 days. We handle the profile, posts and outreach.
               You take the calls.
             </p>
-            <div className="mt-8 flex flex-col gap-3 whitespace-nowrap sm:flex-row sm:flex-wrap">
+            <div className="hero-cta">
               <ButtonLink href={links.call} {...ext} size="lg">Book a free 30-minute call <Arrow /></ButtonLink>
               <ButtonLink href="#check" variant="secondary" size="lg">Find your lead leak</ButtonLink>
             </div>
-            <div className="hero-faces">
-              <span aria-hidden>
-                <i><Image src="/ravinder.webp" alt="" width={120} height={120} priority /></i>
-                <i><Image src="/sakshi.webp" alt="" width={120} height={120} priority /></i>
-              </span>
-              <p><b>You talk to Ravinder and Sakshi.</b><br />Rated 5/5 on Topmate, with 25 bookings.</p>
-            </div>
+            <a href={links.topmate} {...ext} className="hero-rating"><Stars /> <span>Rated 5/5 on Topmate</span></a>
           </div>
-          <HeroInbox />
+          <HeroStage />
         </div>
       </section>
 
-      <section aria-label="Results in numbers" className="on-dark bg-brand-deep text-white">
-        <dl className="container-site grid grid-cols-2 gap-x-6 gap-y-9 py-10 lg:grid-cols-4 lg:py-11">
+      <section aria-label="Results in numbers" className="container-site pb-[calc(var(--section)*1.2)] pt-[var(--section)]">
+        <dl className="numbers grain on-dark" data-anim="fade">
           {proof.map(([n, t]) => (
-            <div key={n} className="flex flex-col-reverse justify-end">
-              <dt className="mt-2 max-w-[17em] text-small text-white/85">{t}</dt>
-              <dd {...(n.includes("/") ? {} : { "data-count": "" })} className="font-display text-[clamp(1.8rem,3.3vw,2.9rem)] font-semibold leading-none tracking-[-0.03em]">{n}</dd>
+            <div key={n}>
+              <dt>{t}</dt>
+              <dd {...(n.includes("/") ? {} : { "data-count": "" })}>{n}</dd>
             </div>
           ))}
         </dl>
@@ -107,22 +104,13 @@ export default function Page() {
 
       <Process />
 
-      <section id="results" className="pb-[calc(var(--section)*1.7)] pt-[var(--section)]">
+      <section id="results" className="results pb-[calc(var(--section)*1.7)] pt-[var(--section)]">
         <div className="container-site">
-          <SectionHeading strong="Growth you can {{measure.}}" quiet="What two clients got out of it." />
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
-            {cases.map((c, i) => (
-              <article key={c.who} data-anim="fade" style={delay(i * 100)} className={`flex flex-col rounded-xl p-6 sm:p-10 ${i ? "bg-bg-alt" : "on-dark bg-brand text-white"}`}>
-                <p className={i ? "text-ink-2" : "text-white/90"}>{c.who}</p>
-                <h3 className="mt-2 font-display text-[clamp(1.6rem,2.9vw,2.5rem)] font-semibold leading-[1.08] tracking-[-0.03em]">{c.result}</h3>
-                <p className={`mb-9 mt-4 ${i ? "text-ink-2" : "text-white/90"}`}>{c.how}</p>
-                <div className={`mt-auto ${i ? "text-accent" : ""}`}>
-                  <div className="bar"><p className={i ? "text-ink" : ""}><span>LinkedIn followers before</span><b>{c.from.toLocaleString("en-US")}</b></p><i style={{ "--v": c.from / c.to } as CSSProperties} /></div>
-                  <div className="bar"><p className={i ? "text-ink" : ""}><span>After</span><b data-count="">{c.toLabel}</b></p><i style={{ "--v": 1 } as CSSProperties} /></div>
-                </div>
-              </article>
-            ))}
+          <SectionHeading strong="Growth you can {{measure.}}" quiet="What two clients got out of it." wide />
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            {cases.map((c) => <GrowthCard key={c.who} {...c} />)}
           </div>
+          <p className="mt-6 text-small text-ink-3">Each line joins the count before and after. It doesn&rsquo;t show the months in between.</p>
         </div>
       </section>
 
@@ -194,9 +182,7 @@ export default function Page() {
           <div className="mt-4 grid gap-4 md:grid-cols-3">
             {reviews.map(([q, by], i) => (
               <figure key={by} data-anim="fade" style={delay(i * 80)} className="glow-card flex flex-col rounded-lg border border-line bg-surface p-6 shadow-sm">
-                <svg viewBox="0 0 92 16" className="h-4 w-[92px] text-accent" role="img" aria-label="5 out of 5">
-                  {[0, 1, 2, 3, 4].map((s) => <path key={s} transform={`translate(${s * 19})`} fill="currentColor" d="m8 .8 2.2 4.7 5 .7-3.6 3.6.9 5.2L8 12.5 3.5 15l.9-5.2L.8 6.2l5-.7z" />)}
-                </svg>
+                <Stars />
                 <blockquote className="mt-4 text-body">{q}</blockquote>
                 <figcaption className="mt-auto pt-5 text-small text-ink-3">{by}</figcaption>
               </figure>

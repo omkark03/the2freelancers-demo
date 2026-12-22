@@ -43,11 +43,11 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 pt-3 sm:pt-4">
-      <div className="container-wide">
+    <header className="sticky top-0 z-40 h-[var(--head)] pt-3 sm:pt-4">
+      <div className="container-site">
         <div
-          className={`flex h-[66px] items-center justify-between gap-4 rounded-[20px] border border-ink/[0.06] pl-3.5 pr-2.5 transition-[background-color,box-shadow] duration-300 sm:pl-5 ${
-            scrolled || open ? "bg-surface shadow-[0_18px_40px_-24px_rgb(15_60_90/0.45)]" : "bg-surface shadow-[0_10px_30px_-24px_rgb(18_41_74/0.3)]"
+          className={`flex h-[66px] items-center justify-between gap-4 rounded-full border transition-[background-color,border-color,box-shadow,padding] duration-300 ${
+            scrolled || open ? "border-white/70 bg-white/85 pl-4 pr-2 shadow-[0_24px_50px_-24px_rgb(11_60_95/0.55),inset_0_1px_0_#fff] backdrop-blur-xl" : "border-transparent"
           }`}
         >
           <Logo />
@@ -59,10 +59,7 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="flex items-center gap-5">
-            <a href={links.topmate} {...ext} className="hidden font-mono text-[12px] uppercase tracking-[0.14em] text-ink-3 transition-colors hover:text-ink xl:block">
-              5/5 on Topmate
-            </a>
-            <a href={links.call} {...ext} className="cta-glow hidden h-12 items-center gap-3 rounded-full bg-win pl-6 pr-1.5 text-[15px] font-semibold text-white hover:bg-win-deep lg:inline-flex">
+            <a href={links.call} {...ext} className="cta-win hidden h-12 items-center gap-3 rounded-full pl-6 pr-1.5 text-[15px] font-semibold text-white lg:inline-flex">
               Book a free call
               <span aria-hidden className="grid size-9 place-items-center rounded-full bg-white/15"><Arrow /></span>
             </a>
@@ -84,7 +81,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="container-wide absolute inset-x-0 mt-3 lg:hidden">
+        <div id="mobile-menu" className="container-site absolute inset-x-0 mt-3 lg:hidden">
           <nav ref={menuRef} aria-label="Mobile" className="panel flex flex-col p-5">
             {nav.map((l) => (
               <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block border-b border-line py-3.5 font-display text-2xl font-semibold">

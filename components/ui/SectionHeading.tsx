@@ -14,6 +14,7 @@ export function SectionHeading({
   as: Tag = "h2",
   size = "h2",
   id,
+  wide = false,
 }: {
   strong: string;
   quiet?: string;
@@ -23,10 +24,12 @@ export function SectionHeading({
   as?: "h1" | "h2";
   size?: "display" | "h1" | "h2";
   id?: string;
+  /** Lets a long quiet line stay on one row */
+  wide?: boolean;
 }) {
   const sizeCls = size === "display" ? "text-display" : size === "h1" ? "text-h1" : "text-h2";
   return (
-    <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
+    <div className={align === "center" ? "mx-auto max-w-3xl text-center" : wide ? "max-w-5xl" : "max-w-3xl"}>
       {badge && <div className={`mb-6 ${align === "center" ? "flex justify-center" : ""}`}>{badge}</div>}
       <Tag id={id} data-anim="rise" className={`font-display font-semibold ${sizeCls}`}>
         <span className="block">

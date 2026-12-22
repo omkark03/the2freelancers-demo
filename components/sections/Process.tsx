@@ -168,13 +168,13 @@ export function Process() {
           <div className="stages">
             {stages.map((s, i) => (
               <article key={s.name} data-on={i === active}>
-                <div className="stage-copy">
+                <div className="step-copy">
                   <p className="mono">{i === stages.length - 1 ? "Result" : `Step 0${i + 1}`}</p>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
                   <ul className="ticks">{s.gets.map((g) => <li key={g}>{g}</li>)}</ul>
                 </div>
-                <div className="stage-art">{s.art}</div>
+                <div className="step-art">{s.art}</div>
               </article>
             ))}
           </div>
