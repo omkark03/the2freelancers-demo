@@ -47,7 +47,10 @@ function countUp(el: HTMLElement) {
     const t = Math.min(1, (now - start) / motion.countMs);
     el.textContent = fmt(target * (1 - Math.pow(1 - t, 3)));
     if (t < 1) requestAnimationFrame(tick);
-    else el.textContent = text;
+    else {
+      el.textContent = text;
+      el.style.minWidth = ""; // free the width again, so the layout can shrink on resize
+    }
   };
   requestAnimationFrame(tick);
 }

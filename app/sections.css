@@ -15,8 +15,10 @@
 .stages article:last-child::before { background: linear-gradient(150deg, #e8566c, #9a1327); }
 .step-art { position: relative; isolation: isolate; overflow: hidden; background: var(--g-blue); box-shadow: var(--lift); }
 .step-art::before { content: ""; position: absolute; z-index: -1; width: 70%; aspect-ratio: 1; border-radius: 50%; right: -18%; bottom: -40%; background: #6cc6f3; opacity: .45; filter: blur(60px); animation: drift 12s ease-in-out infinite alternate-reverse; }
-/* dot grid over the gradient */
-.step-art::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(rgb(255 255 255 / .3) 1.3px, transparent 1.5px) 0 0 / 26px 26px; }
+/* folds of light drifting behind the mock-up */
+.step-art::after { content: ""; position: absolute; inset: -8%; z-index: -1; background: url("/flow.svg") center / cover no-repeat; animation: flow 11s ease-in-out infinite alternate; }
+.stages article:nth-child(even) .step-art::after { scale: -1 1; }
+@keyframes flow { from { transform: translate(-3%, 2%) rotate(-1.5deg); } to { transform: translate(3%, -2.5%) rotate(2deg); } }
 .step-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
 .step-top span { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 15px; font-size: 25px; color: #fff; background: linear-gradient(160deg, #5db4e2, #0f5a87); box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), 0 14px 24px -8px rgb(15 90 135 / .75); }
 .stages article:last-child .step-top span { background: linear-gradient(160deg, #e8566c, #9a1327); box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), 0 14px 24px -8px rgb(168 24 45 / .75); }
