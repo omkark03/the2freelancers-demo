@@ -1,9 +1,6 @@
-import Image from "next/image";
 import { ArrowUp, LinkedinLogo, MapPin, VideoCamera } from "@phosphor-icons/react/dist/ssr";
-import { ButtonLink } from "@/components/ui/Button";
-import { Arrow } from "@/components/ui/Arrow";
-import { T } from "@/components/ui/T";
 import { ext, links, nav } from "@/content/site";
+import { Closing } from "./Closing";
 import { Logo } from "./SiteHeader";
 
 const columns = [
@@ -31,25 +28,8 @@ const word = { fontSize: 133, fontWeight: 700, letterSpacing: "-0.045em" } as co
 /** Footer: big call to action, link columns + contact, founders row, giant wordmark, bottom bar. */
 export function SiteFooter() {
   return (
-    <footer className="relative isolate overflow-hidden bg-bg">
-      <div className="on-dark bg-brand text-white">
-        <div className="container-site grid gap-x-10 lg:grid-cols-[1.25fr_1fr]">
-          <div className="self-center pb-4 pt-16 lg:py-24">
-            <h2 data-anim="rise" className="font-display text-h1 font-semibold">
-              <span className="block">Hate lead generation?</span>
-              <span className="block"><T>{"{{Good. That’s our job.}}"}</T></span>
-            </h2>
-            <p data-anim="fade" className="mt-6 max-w-xl text-lead text-white/90">Tell us what you sell and who buys it. Thirty minutes on video, free, and you leave with a plan.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={links.call} {...ext} variant="inverse" size="lg">Book a free 30-minute call <Arrow /></ButtonLink>
-            </div>
-          </div>
-          <div className="close-duo">
-            <Image src="/ravinder.webp" alt="Ravinder Ahlawat" width={730} height={730} sizes="420px" />
-            <Image src="/sakshi.webp" alt="Sakshi Negi" width={730} height={730} sizes="380px" />
-          </div>
-        </div>
-      </div>
+    <footer className="site-foot relative isolate overflow-hidden">
+      <Closing />
 
       <div className="container-site">
         <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 sm:mt-20 sm:gap-12 lg:grid-cols-[1fr_1.25fr_1.1fr_1.2fr]">
@@ -97,8 +77,9 @@ export function SiteFooter() {
         <svg aria-hidden viewBox="0 0 1000 100" className="block h-auto w-full select-none overflow-visible">
           <defs>
             <linearGradient id="footer-wordmark" x1="0" x2="1000" y1="0" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="var(--accent)" />
-              <stop offset="1" stopColor="var(--accent)" />
+              <stop offset="0" stopColor="#0b4366" />
+              <stop offset=".55" stopColor="#2b8cc4" />
+              <stop offset="1" stopColor="#c22a44" />
             </linearGradient>
             <linearGradient id="footer-sheen" x1="0" x2="1" y1="0" y2="0">
               <stop offset="0.3" stopColor="var(--glow)" stopOpacity="0" />

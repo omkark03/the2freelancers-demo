@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Arrow } from "@/components/ui/Arrow";
 import { Button, ButtonLink } from "@/components/ui/Button";
+import { Funnel } from "./Funnel";
 import { ext, links } from "@/content/site";
 
 const questions = [
@@ -35,7 +36,9 @@ export function LeadCheck() {
   const leaks = questions.filter((_, i) => answers[i] === false);
 
   return (
-    <div className="flex min-h-[340px] flex-col rounded-lg border border-line bg-surface p-6 text-ink shadow-lg sm:p-8" aria-live="polite">
+    <div className="check">
+    <Funnel answers={answers} />
+    <div className="check-card" aria-live="polite">
       {!done ? (
         <>
           <div className="flex min-h-6 items-center justify-between">
@@ -45,9 +48,9 @@ export function LeadCheck() {
             )}
           </div>
           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-bg-alt">
-            <div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${((step + 1) / questions.length) * 100}%` }} />
+            <div className="h-full rounded-full bg-[linear-gradient(90deg,#46a6db,#0f5a87)] transition-[width] duration-500" style={{ width: `${((step + 1) / questions.length) * 100}%` }} />
           </div>
-          <h3 className="mt-8 font-display text-[clamp(1.3rem,2vw,1.7rem)] font-semibold leading-tight tracking-[-0.02em]">{questions[step].ask}</h3>
+          <h3 key={step} className="check-q mt-8 font-display text-[clamp(1.3rem,2vw,1.7rem)] font-semibold leading-tight tracking-[-0.02em]">{questions[step].ask}</h3>
           <div className="mt-auto grid gap-3 pt-8 sm:grid-cols-2">
             <Button variant="secondary" size="lg" onClick={() => setAnswers([...answers, true])}>Yes</Button>
             <Button variant="secondary" size="lg" onClick={() => setAnswers([...answers, false])}>No, not really</Button>
@@ -75,6 +78,7 @@ export function LeadCheck() {
           </div>
         </>
       )}
+    </div>
     </div>
   );
 }

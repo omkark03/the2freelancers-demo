@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { ext, links } from "@/content/site";
 import "./globals.css";
+import "./sections.css";
 
 const title = "The2Freelancers | Likes don't pay invoices. Conversations do.";
 const description =

@@ -22,9 +22,10 @@ export function GrowthCard({ tone, who, result, how, from, to, children }: {
               <stop offset="0" stopColor="#fff" stopOpacity=".42" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
             </linearGradient>
           </defs>
-          <g className="growth-area"><path d={`${curve} V240 H0Z`} fill={`url(#area-${tone})`} /></g>
-          <path className="growth-line glow" d={curve} pathLength={1} />
-          <path className="growth-line" d={curve} pathLength={1} />
+          <g className="growth-area"><path d={`${curve} V240 H0Z`} fill={`url(#area-${tone})`} />
+            <path className="growth-line glow" d={curve} />
+            <path className="growth-line" d={curve} />
+          </g>
         </svg>
         {joins.map(([x, y, n], i) => (
           <i aria-hidden key={n} className="join" style={{ left: `${x}%`, top: `${y}%`, ["--i" as string]: i }}>{n}</i>

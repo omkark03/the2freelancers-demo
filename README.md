@@ -9,6 +9,7 @@ npm run dev
 
 - `app/page.tsx`: page sections and copy
 - `app/globals.css`: colours, type scale, radius, motion and custom section styles
+- `app/sections.css`: styles for the sections below the results
 - `content/site.ts`: links and navigation
 - `components/sections`: header, hero stage, growth cards, process timeline, client value sliders, lead check and footer (nothing is stored or sent)
 - `components/ui`, `components/motion`: shared pieces adapted from `ai-growth-pilot-website`
