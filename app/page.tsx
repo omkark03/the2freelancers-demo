@@ -12,7 +12,6 @@ import { Arrow } from "@/components/ui/Arrow";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Stars } from "@/components/ui/Stars";
-import { T } from "@/components/ui/T";
 import { ext, links } from "@/content/site";
 
 const proof = [
@@ -61,8 +60,8 @@ const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 export default function Page() {
   return (
     <>
-      <section className="hero grain">
-        <div aria-hidden className="hero-light"><i /><i /><i /></div>
+      <section className="hero">
+        <div aria-hidden className="hero-light"><i /></div>
         <div className="container-site hero-grid">
           <div className="hero-copy">
             <h1>
@@ -102,7 +101,7 @@ export default function Page() {
 
       <section id="results" className="results pb-[calc(var(--section)*1.7)] pt-[var(--section)]">
         <div className="container-site">
-          <SectionHeading strong="Growth you can {{measure.}}" quiet="What two clients got out of it." wide />
+          <SectionHeading strong="Growth you can measure." quiet="What two clients got out of it." wide />
           <div className="mt-16 grid gap-x-6 gap-y-12 lg:grid-cols-2">
             {cases.map((c) => <GrowthCard key={c.who} {...c} />)}
           </div>
@@ -112,18 +111,18 @@ export default function Page() {
 
       <section id="worth" className="worth-sec">
         <div className="container-site">
-          <SectionHeading strong="What is one [[client]] worth?" quiet="Move the sliders and see." />
+          <SectionHeading strong="What is one client worth?" quiet="Move the sliders and see." />
           <div className="mt-16"><ClientValue /></div>
         </div>
       </section>
 
       <section id="real-estate" className="night on-dark grain">
-        <div aria-hidden className="night-sky"><i /><i /></div>
+        <div aria-hidden className="night-sky"><i /></div>
         <div className="container-site relative z-[4] grid items-center gap-12 py-[calc(var(--section)*2.1)] lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
             <h2 data-anim="rise" className="font-display text-h2 font-semibold">
               <span className="block">In real estate?</span>
-              <span className="block"><T>{"We bring {{buyers.}}"}</T></span>
+              <span className="block">We bring buyers.</span>
             </h2>
             <p className="mt-5 max-w-lg text-lead text-white/90">
               Property needs a different funnel, so we use Meta Ads. We plan the campaign, run the ads and keep the
@@ -151,14 +150,14 @@ export default function Page() {
 
       <section id="check" className="check-sec">
         <div className="container-site">
-          <SectionHeading strong="Find your {{lead leak.}}" quiet="Four quick questions." intro="Answer them and watch where your funnel leaks. No email needed." />
+          <SectionHeading strong="Find your lead leak." quiet="Four quick questions." intro="Answer them and watch where your funnel leaks. No email needed." />
           <LeadCheck />
         </div>
       </section>
 
       <section id="us" className="us-sec">
         <div className="container-site">
-          <SectionHeading strong="You work with {{the two of us.}}" quiet="Ravinder and Sakshi." />
+          <SectionHeading strong="You work with the two of us." quiet="Ravinder and Sakshi." />
           <div className="mt-16 grid gap-x-6 gap-y-12 lg:grid-cols-2">
             {founders.map((f, i) => (
               <article key={f.name} data-anim="fade" style={delay(i * 120)} className={`founder founder-${i ? "crimson" : "blue"} on-dark grain tilt`}>
@@ -178,7 +177,7 @@ export default function Page() {
 
       <section id="faq" className="faq-sec">
         <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-          <SectionHeading strong="{{Fair questions,}}" quiet="straight answers." />
+          <SectionHeading strong="Fair questions," quiet="straight answers." />
           <div className="faq">
             {faqs.map(([q, a]) => (
               <details key={q} name="faq">

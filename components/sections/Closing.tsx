@@ -3,11 +3,11 @@ import { CalendarCheck, Clock, VideoCamera } from "@phosphor-icons/react/dist/ss
 import { Arrow } from "@/components/ui/Arrow";
 import { ext, links } from "@/content/site";
 
-/** Full-screen finish: moving light, the founders, and the one thing to do next. */
+/** Full-screen finish: the founders, and the one thing to do next. */
 export function Closing() {
   return (
     <section className="closing on-dark grain">
-      <div aria-hidden className="closing-light"><i /><i /><i /></div>
+      <div aria-hidden className="closing-light"><i /></div>
       <div className="container-site closing-grid">
         <div className="closing-copy">
           <h2 data-anim="rise">
@@ -21,15 +21,13 @@ export function Closing() {
         <div className="stage closing-stage">
           <div aria-hidden className="layer">
             <div className="orb orb-win" />
-            <div className="halo halo-1"><i /></div>
-            <div className="halo halo-2"><i /><i /></div>
           </div>
           <div className="layer duo-layer">
             <Image className="duo-r" src="/ravinder.webp" alt="Ravinder Ahlawat" width={730} height={730} sizes="(min-width: 1000px) 520px, 80vw" />
             <Image className="duo-s" src="/sakshi.webp" alt="Sakshi Negi" width={730} height={730} sizes="(min-width: 1000px) 420px, 70vw" />
           </div>
           <div className="ticket">
-            <p className="ticket-top"><CalendarCheck weight="fill" aria-hidden /><b>Your discovery call</b><em>Free</em></p>
+            <p className="ticket-top"><CalendarCheck aria-hidden /><b>Your discovery call</b><em>Free</em></p>
             <ul>
               <li><Clock aria-hidden />30 minutes</li>
               <li><VideoCamera aria-hidden />On video</li>

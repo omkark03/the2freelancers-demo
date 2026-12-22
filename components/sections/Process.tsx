@@ -181,7 +181,7 @@ export function Process() {
                   <span className="node">
                     {i === stages.length - 1 ? (
                       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    ) : `0${i + 1}`}
+                    ) : i + 1}
                   </span>
                   {s.name}
                 </button>
@@ -193,7 +193,7 @@ export function Process() {
             {stages.map((s, i) => (
               <article key={s.name} data-on={i <= entered} style={{ ["--n" as string]: i }}>
                 <div className="step-copy">
-                  <div className="step-top"><span><s.icon weight="fill" aria-hidden /></span><p className="mono">{i === stages.length - 1 ? "Result" : `0${i + 1} / 05`}</p></div>
+                  <div className="step-top"><s.icon weight="light" aria-hidden /></div>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
                   <ul className="ticks">{s.gets.map((g) => <li key={g}>{g}</li>)}</ul>

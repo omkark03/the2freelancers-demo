@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { ChatCircleDots, UserPlus } from "@phosphor-icons/react";
+import { LinkedinLogo } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
+import { Avatar } from "@/components/ui/Avatar";
 
 const leads = [
   {
@@ -26,7 +27,7 @@ const leads = [
 const wait = [1100, 1500, 1700, 2600];
 const BOOKED = 3;
 
-/** Hero visual: gradient sphere, the founders, and an example inbox that plays by itself. */
+/** Hero visual: a blue disc, the founders, and an example inbox that plays by itself. */
 export function HeroStage() {
   const root = useRef<HTMLDivElement>(null);
   const [{ lead, step }, setAt] = useState({ lead: 0, step: 0 });
@@ -86,8 +87,6 @@ export function HeroStage() {
     <div className="stage" ref={root}>
       <div aria-hidden className="layer orb-layer">
         <div className="orb" />
-        <div className="halo halo-1"><i /></div>
-        <div className="halo halo-2"><i /><i /></div>
       </div>
 
       <div className="layer duo-layer">
@@ -96,8 +95,16 @@ export function HeroStage() {
       </div>
 
       <div aria-hidden className="layer float-layer">
-        <p className="float float-1" key={`a${lead}`}><span><UserPlus weight="fill" /></span>{now.name} accepted<br />your invitation</p>
-        {step >= 2 && <p className="float float-2" key={`r${lead}`}><span><ChatCircleDots weight="fill" /></span>New reply<br />from {now.name}</p>}
+        <p className="float float-1" key={`a${lead}`}>
+          <span className="face"><Avatar name={now.name} /><LinkedinLogo weight="fill" /></span>
+          <span><b>{now.name}</b> accepted<br />your invitation<small>2m ago</small></span>
+        </p>
+        {step >= 2 && (
+          <p className="float float-2" key={`r${lead}`}>
+            <span className="face"><Avatar name={now.name} /><LinkedinLogo weight="fill" /></span>
+            <span><b>{now.name}</b> sent<br />you a message<small>Just now</small></span>
+          </p>
+        )}
       </div>
 
       <div className="layer inbox-layer">

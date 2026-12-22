@@ -42,13 +42,13 @@ export function LeadCheck() {
       {!done ? (
         <>
           <div className="flex min-h-6 items-center justify-between">
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">Question {step + 1} of {questions.length}</span>
+            <span className="text-small text-ink-2">Question {step + 1} of {questions.length}</span>
             {step > 0 && (
               <button type="button" onClick={() => setAnswers(answers.slice(0, -1))} className="cursor-pointer text-small font-semibold text-accent-text underline underline-offset-4">Back</button>
             )}
           </div>
           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-bg-alt">
-            <div className="h-full rounded-full bg-[linear-gradient(90deg,#46a6db,#0f5a87)] transition-[width] duration-500" style={{ width: `${((step + 1) / questions.length) * 100}%` }} />
+            <div className="h-full rounded-full bg-brand transition-[width] duration-500" style={{ width: `${((step + 1) / questions.length) * 100}%` }} />
           </div>
           <h3 key={step} className="check-q mt-8 font-display text-[clamp(1.3rem,2vw,1.7rem)] font-semibold leading-tight tracking-[-0.02em]">{questions[step].ask}</h3>
           <div className="mt-auto grid gap-3 pt-8 sm:grid-cols-2">

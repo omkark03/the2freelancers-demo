@@ -10,8 +10,8 @@ export function Funnel({ answers }: { answers: boolean[] }) {
   return (
     <svg className="funnel" viewBox="0 0 440 440" aria-hidden>
       <defs>
-        <linearGradient id="f-blue" x1="0" x2="1"><stop offset="0" stopColor="#5fb9e8" /><stop offset=".5" stopColor="#1f7fb6" /><stop offset="1" stopColor="#0b4a73" /></linearGradient>
-        <linearGradient id="f-win" x1="0" x2="1"><stop offset="0" stopColor="#f0798b" /><stop offset=".5" stopColor="#bd2038" /><stop offset="1" stopColor="#7c0d20" /></linearGradient>
+        <linearGradient id="f-blue" x1="0" x2="1"><stop offset="0" stopColor="#2b86ba" /><stop offset=".5" stopColor="#17699b" /><stop offset="1" stopColor="#0f5a87" /></linearGradient>
+        <linearGradient id="f-win" x1="0" x2="1"><stop offset="0" stopColor="#b9283f" /><stop offset=".5" stopColor="#a8182d" /><stop offset="1" stopColor="#8d1225" /></linearGradient>
         <radialGradient id="f-ball" cx=".35" cy=".3" r=".8"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#8fd0f2" /></radialGradient>
       </defs>
       <ellipse cx={CX} cy="30" rx="190" ry="20" fill="#0b4366" />
