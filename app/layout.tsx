@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/syne";
 import "@fontsource-variable/inter";
-import "@fontsource-variable/jetbrains-mono";
+import "@fontsource/reenie-beanie";
 import { Motion } from "@/components/motion/Motion";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
@@ -32,7 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main>{children}</main>
         <SiteFooter />
         <div className="dock">
-          <a href={links.call} {...ext} className="flex h-12 items-center justify-center rounded-full cta-win font-semibold text-white">Book a free call</a>
+          <a href={links.call} {...ext} className="flex h-12 items-center justify-center rounded-[14px] cta-win font-semibold text-white">Book a free call</a>
         </div>
         <Motion />
       </body>

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import { LinkedinLogo, ThumbsUp } from "@phosphor-icons/react/dist/ssr";
+import { LinkedinLogo } from "@phosphor-icons/react/dist/ssr";
 import { ClientValue } from "@/components/sections/ClientValue";
 import { GrowthCard } from "@/components/sections/GrowthCard";
 import { HeroStage } from "@/components/sections/HeroStage";
@@ -10,14 +10,13 @@ import { Reviews } from "@/components/sections/Reviews";
 import { Skyline } from "@/components/sections/Skyline";
 import { Arrow } from "@/components/ui/Arrow";
 import { ButtonLink } from "@/components/ui/Button";
+import { Pen } from "@/components/ui/Pen";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Stars } from "@/components/ui/Stars";
-import { T } from "@/components/ui/T";
 import { ext, links } from "@/content/site";
 
 const proof = [
-  ["12,000+", "followers for an entrepreneur who started at 4,200"],
-  ["2x", "conversions for the same client"],
+  ["2x", "the conversions, for that same client"],
   ["1,000+", "real estate leads from Meta Ads"],
   ["5 / 5", "on Topmate, from 5 ratings"],
 ];
@@ -61,17 +60,13 @@ const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 export default function Page() {
   return (
     <>
-      <section className="hero grain">
-        <div aria-hidden className="hero-light"><i /><i /><i /></div>
+      <section className="hero">
         <div className="container-site hero-grid">
           <div className="hero-copy">
             <h1>
-              <span className="relative">
-                Likes don&rsquo;t
-                <span aria-hidden className="likes">{[0, 1, 2, 3].map((n) => <ThumbsUp key={n} weight="fill" />)}</span>
-              </span>
+              <span><Pen mark="strike">Likes</Pen> don&rsquo;t</span>
               <span>pay invoices.</span>
-              <span><em className="chip not-italic">Conversations</em> do.</span>
+              <span><Pen mark="under">Conversations</Pen> do.</span>
             </h1>
             <p className="hero-lead">
               Get qualified leads in your LinkedIn inbox within 90 days. We handle the profile, posts and outreach.
@@ -89,6 +84,10 @@ export default function Page() {
 
       <section aria-label="Results in numbers" className="container-site pb-[calc(var(--section)*1.2)] pt-[var(--section)]">
         <dl className="numbers grain on-dark" data-anim="fade">
+          <div className="numbers-lead">
+            <dt>LinkedIn followers for one entrepreneur, who started at <s>4,200</s></dt>
+            <dd data-count="">12,000+</dd>
+          </div>
           {proof.map(([n, t]) => (
             <div key={n}>
               <dt>{t}</dt>
@@ -102,7 +101,7 @@ export default function Page() {
 
       <section id="results" className="results pb-[calc(var(--section)*1.7)] pt-[var(--section)]">
         <div className="container-site">
-          <SectionHeading strong="Growth you can {{measure.}}" quiet="What two clients got out of it." wide />
+          <SectionHeading strong="Growth you can measure." quiet="What two clients got out of it." wide />
           <div className="mt-16 grid gap-x-6 gap-y-12 lg:grid-cols-2">
             {cases.map((c) => <GrowthCard key={c.who} {...c} />)}
           </div>
@@ -123,7 +122,7 @@ export default function Page() {
           <div>
             <h2 data-anim="rise" className="font-display text-h2 font-semibold">
               <span className="block">In real estate?</span>
-              <span className="block"><T>{"We bring {{buyers.}}"}</T></span>
+              <span className="block">We bring buyers.</span>
             </h2>
             <p className="mt-5 max-w-lg text-lead text-white/90">
               Property needs a different funnel, so we use Meta Ads. We plan the campaign, run the ads and keep the
@@ -151,18 +150,17 @@ export default function Page() {
 
       <section id="check" className="check-sec">
         <div className="container-site">
-          <SectionHeading strong="Find your {{lead leak.}}" quiet="Four quick questions." intro="Answer them and watch where your funnel leaks. No email needed." />
+          <SectionHeading strong="Find your lead leak." quiet="Four quick questions." intro="Answer them and watch where your funnel leaks. No email needed." />
           <LeadCheck />
         </div>
       </section>
 
       <section id="us" className="us-sec">
         <div className="container-site">
-          <SectionHeading strong="You work with {{the two of us.}}" quiet="Ravinder and Sakshi." />
+          <SectionHeading strong="You work with the two of us." quiet="Ravinder and Sakshi." />
           <div className="mt-16 grid gap-x-6 gap-y-12 lg:grid-cols-2">
             {founders.map((f, i) => (
               <article key={f.name} data-anim="fade" style={delay(i * 120)} className={`founder founder-${i ? "crimson" : "blue"} on-dark grain tilt`}>
-                <i aria-hidden className="founder-orb" />
                 <Image src={f.img} alt={f.name} width={730} height={730} sizes="(min-width: 640px) 440px, 90vw" />
                 <div className="founder-card">
                   <h3>{f.name}</h3>
@@ -178,7 +176,7 @@ export default function Page() {
 
       <section id="faq" className="faq-sec">
         <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-          <SectionHeading strong="{{Fair questions,}}" quiet="straight answers." />
+          <SectionHeading strong="Fair questions," quiet="straight answers." />
           <div className="faq">
             {faqs.map(([q, a]) => (
               <details key={q} name="faq">
