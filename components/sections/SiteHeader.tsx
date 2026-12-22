@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { Arrow } from "@/components/ui/Arrow";
 import { ButtonLink } from "@/components/ui/Button";
 import { ext, links, nav } from "@/content/site";
 
@@ -45,8 +46,8 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 h-[var(--head)] pt-3 sm:pt-4">
       <div className="container-site">
         <div
-          className={`flex h-[66px] items-center justify-between gap-4 rounded-[20px] border transition-[background-color,border-color,box-shadow,padding] duration-300 ${
-            scrolled || open ? "border-white/70 bg-white pl-4 pr-2 shadow-[0_24px_50px_-24px_rgb(11_60_95/0.55),inset_0_1px_0_#fff]" : "border-transparent"
+          className={`flex h-[66px] items-center justify-between gap-4 rounded-full border transition-[background-color,border-color,box-shadow,padding] duration-300 ${
+            scrolled || open ? "border-white/70 bg-white/85 pl-4 pr-2 shadow-[0_24px_50px_-24px_rgb(11_60_95/0.55),inset_0_1px_0_#fff] backdrop-blur-xl" : "border-transparent"
           }`}
         >
           <Logo />
@@ -58,13 +59,14 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="flex items-center gap-5">
-            <a href={links.call} {...ext} className="cta-win hidden h-12 items-center rounded-[12px] px-6 text-[15px] font-semibold text-white lg:inline-flex">
+            <a href={links.call} {...ext} className="cta-win hidden h-12 items-center gap-3 rounded-full pl-6 pr-1.5 text-[15px] font-semibold text-white lg:inline-flex">
               Book a free call
+              <span aria-hidden className="grid size-9 place-items-center rounded-full bg-white/15"><Arrow /></span>
             </a>
             <button
               ref={btnRef}
               type="button"
-              className="grid size-11 place-items-center rounded-[12px] bg-brand text-white lg:hidden"
+              className="grid size-11 place-items-center rounded-full bg-brand text-white lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}

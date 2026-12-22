@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { T } from "@/components/ui/T";
 
 /**
- * The house heading: two lines in one voice, optional badge above and intro below.
+ * The house heading: a strong line + a quiet line (ink-3), optional badge above and intro below.
  * Use once per section. `as` keeps the outline correct (h1 on page tops, h2 in sections).
  */
 export function SectionHeading({
@@ -35,7 +35,7 @@ export function SectionHeading({
         <span className="block">
           <T>{strong}</T>
         </span>
-        {quiet && <span className="block">
+        {quiet && <span className="block text-ink-3">
             <T>{quiet}</T>
           </span>}
       </Tag>

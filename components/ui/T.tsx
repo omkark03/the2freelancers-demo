@@ -1,13 +1,12 @@
 import { Fragment } from "react";
-import { Pen } from "@/components/ui/Pen";
 
-/** Renders {{words}} underlined and [[words]] circled, both in crimson pen. Use it rarely. */
+/** Renders {{words}} in brand blue and [[words]] in crimson, the colour of a client won. */
 export function T({ children }: { children: string }) {
   return (
     <>
       {children.split(/(\{\{.*?\}\}|\[\[.*?\]\])/g).map((p, i) =>
         /^(\{\{|\[\[)/.test(p)
-          ? <Pen key={i} mark={p[0] === "[" ? "circle" : "under"}>{p.slice(2, -2)}</Pen>
+          ? <span key={i} className={p[0] === "[" ? "text-win" : "text-key"}>{p.slice(2, -2)}</span>
           : <Fragment key={i}>{p}</Fragment>,
       )}
     </>

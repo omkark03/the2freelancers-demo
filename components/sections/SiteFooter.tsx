@@ -75,7 +75,25 @@ export function SiteFooter() {
       {/* Giant wordmark, stretched edge to edge */}
       <div data-anim="wordmark" className="wordmark-rise relative mt-14 px-[clamp(14px,2.2vw,36px)] sm:mt-20">
         <svg aria-hidden viewBox="0 0 1000 100" className="block h-auto w-full select-none overflow-visible">
-          <text x="0" y="96" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="var(--brand)" className="font-display" style={word}>The2Freelancers</text>
+          <defs>
+            <linearGradient id="footer-wordmark" x1="0" x2="1000" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#0b4366" />
+              <stop offset=".55" stopColor="#2b8cc4" />
+              <stop offset="1" stopColor="#c22a44" />
+            </linearGradient>
+            <linearGradient id="footer-sheen" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0.3" stopColor="var(--glow)" stopOpacity="0" />
+              <stop offset="0.5" stopColor="var(--glow)" stopOpacity="0.95" />
+              <stop offset="0.7" stopColor="var(--glow)" stopOpacity="0" />
+            </linearGradient>
+            <clipPath id="footer-wordmark-clip">
+              <text x="0" y="96" textLength="1000" lengthAdjust="spacingAndGlyphs" className="font-display" style={word}>The2Freelancers</text>
+            </clipPath>
+          </defs>
+          <text x="0" y="96" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#footer-wordmark)" className="font-display" style={word}>The2Freelancers</text>
+          <g clipPath="url(#footer-wordmark-clip)">
+            <rect className="wordmark-sheen" x="0" y="0" width="420" height="110" fill="url(#footer-sheen)" />
+          </g>
         </svg>
       </div>
 

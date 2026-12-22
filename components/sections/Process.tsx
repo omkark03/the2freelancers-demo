@@ -1,15 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { CalendarCheck, ChatCircleDots, Microphone, PhoneDisconnect, Question, TrendUp, UserCircle, VideoCamera, type Icon } from "@phosphor-icons/react";
+import { CalendarCheck, ChatCircleDots, ListChecks, Microphone, PencilSimpleLine, Phone, PhoneDisconnect, Question, TrendUp, UserCircle, VideoCamera, type Icon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-type Stage = { name: string; title: string; text: string; gets: string[]; art: ReactNode };
+type Stage = { name: string; title: string; text: string; gets: string[]; icon: Icon; art: ReactNode };
 
 const stages: Stage[] = [
   {
     name: "Free call",
+    icon: Phone,
     title: "We start with a free call",
     text: "Tell us what you sell and who buys it. We look at how LinkedIn is working for you today and where the leads should come from.",
     gets: ["30 minutes on video", "A clear plan to start from"],
@@ -26,6 +27,7 @@ const stages: Stage[] = [
   },
   {
     name: "Questionnaire",
+    icon: ListChecks,
     title: "You answer the questionnaire everyone hates",
     text: "It has almost 40 questions. Clients complain at the start, then tell us it helped them work out their own positioning.",
     gets: ["Your positioning", "Your ideal client", "The problems worth talking about"],
@@ -44,6 +46,7 @@ const stages: Stage[] = [
   },
   {
     name: "Profile",
+    icon: UserCircle,
     title: "We rebuild your profile",
     text: "People check your profile before they answer you. We rewrite it so a stranger knows who you help within seconds.",
     gets: ["New headline and about section", "Banner and visuals", "A clear next step for visitors"],
@@ -63,6 +66,7 @@ const stages: Stage[] = [
   },
   {
     name: "Content",
+    icon: PencilSimpleLine,
     title: "We post three times a week",
     text: "We write from your real work and design every visual. Three good posts beat fifteen rushed ones.",
     gets: ["Three posts a week, written for you", "Designs that match your brand"],
@@ -84,6 +88,7 @@ const stages: Stage[] = [
   },
   {
     name: "Outreach",
+    icon: ChatCircleDots,
     title: "We start the conversations",
     text: "We find the decision-makers who match your ideal client, connect, open the chat and follow up.",
     gets: ["The right people, not everyone", "Messages that sound like you", "Follow-ups that don’t get forgotten"],
@@ -97,6 +102,7 @@ const stages: Stage[] = [
   },
   {
     name: "Client call",
+    icon: CalendarCheck,
     title: "You talk to a qualified lead",
     text: "The lead lands in your inbox already knowing what you do. You take the call. We keep the next ones coming.",
     gets: ["Qualified leads in your inbox", "More of what works, less of what doesn’t"],
@@ -163,7 +169,7 @@ export function Process() {
       <div className="how-stick">
         <div className="container-site">
           <div className="how-head">
-            <SectionHeading strong="From first call" quiet="to {{client call}} in 90 days." />
+            <SectionHeading strong="From first call" quiet="to [[client call]] in 90 days." />
             <p data-anim="fade" className="text-lead text-ink-2">One system, built in order. Every step makes the next one work better.</p>
           </div>
 
@@ -175,7 +181,7 @@ export function Process() {
                   <span className="node">
                     {i === stages.length - 1 ? (
                       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    ) : i + 1}
+                    ) : `0${i + 1}`}
                   </span>
                   {s.name}
                 </button>
@@ -187,7 +193,7 @@ export function Process() {
             {stages.map((s, i) => (
               <article key={s.name} data-on={i <= entered} style={{ ["--n" as string]: i }}>
                 <div className="step-copy">
-                  <p aria-hidden className="step-no">{i === stages.length - 1 ? "Done." : i + 1}</p>
+                  <div className="step-top"><span><s.icon weight="fill" aria-hidden /></span><p className="mono">{i === stages.length - 1 ? "Result" : `0${i + 1} / 05`}</p></div>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
                   <ul className="ticks">{s.gets.map((g) => <li key={g}>{g}</li>)}</ul>

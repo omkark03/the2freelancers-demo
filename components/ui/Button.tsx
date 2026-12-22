@@ -17,7 +17,7 @@ const sizes: Record<Size, string> = {
 };
 
 export const buttonClass = (variant: Variant = "primary", size: Size = "md", extra = "") =>
-  `inline-flex items-center justify-center gap-2 rounded-[14px] font-semibold transition-[background-color,border-color,color,transform] duration-150 ease-brand active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60 ${variants[variant]} ${sizes[size]} ${extra}`;
+  `inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-[background-color,border-color,color,transform] duration-150 ease-brand active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60 ${variants[variant]} ${sizes[size]} ${extra}`;
 
 /** Link styled as a button (navigation). */
 export function ButtonLink({
